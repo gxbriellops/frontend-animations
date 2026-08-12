@@ -1,0 +1,4 @@
+interface:
+  display_name: "Frontend Animations"
+  short_description: "Motion web intencional, acessível e performático"
+  default_prompt: "Use $frontend-animations para analisar esta interface e implementar as animações mais adequadas ao conteúdo, à stack e à experiência."

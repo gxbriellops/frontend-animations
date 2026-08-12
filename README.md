@@ -1,109 +1,97 @@
-# Frontend Animations para Codex
+# Frontend Animations — Agent Skill
 
-A skill `frontend-animations` ajuda o Codex a analisar landing pages e escolher animações, transições, efeitos de scroll e microinterações adequados ao projeto. Ela considera hierarquia visual, narrativa, conversão, acessibilidade, desempenho e comportamento responsivo antes de implementar o movimento.
+Skill portátil para analisar, planejar, implementar e auditar motion design em interfaces web. Ela usa o padrão aberto Agent Skills: um `SKILL.md` com frontmatter simples, instruções em Markdown e referências carregadas sob demanda.
 
-## Requisitos
+## Compatibilidade
 
-- Codex CLI, extensão do Codex para IDE ou aplicativo desktop do ChatGPT com Codex;
-- acesso à pasta ou ao repositório desta skill.
+O núcleo não depende de ferramentas exclusivas de um produto. A mesma pasta pode ser usada por qualquer agente compatível com Agent Skills.
 
-## Instalação recomendada
+| Agente | Projeto | Usuário/global |
+| --- | --- | --- |
+| Codex | `.agents/skills/` | `~/.agents/skills/` |
+| Cursor | `.agents/skills/` ou `.cursor/skills/` | `~/.agents/skills/` ou `~/.cursor/skills/` |
+| GitHub Copilot | `.agents/skills/` ou `.github/skills/` | `~/.agents/skills/` ou `~/.copilot/skills/` |
+| Gemini CLI | `.agents/skills/` ou `.gemini/skills/` | `~/.agents/skills/` ou `~/.gemini/skills/` |
+| Claude Code | `.claude/skills/` | `~/.claude/skills/` |
 
-Abra o Codex e peça ao instalador de skills para baixar esta skill a partir do repositório em que ela está hospedada:
+O arquivo `agents/openai.yaml` adiciona metadados de interface para produtos OpenAI. Ele é opcional e não altera o funcionamento nos demais agentes.
 
-```text
-$skill-installer Instale a skill frontend-animations deste repositório: <URL_DO_REPOSITORIO>
-```
+## Instalação compartilhada em um projeto
 
-Substitua `<URL_DO_REPOSITORIO>` pela URL do repositório. O Codex detecta novas skills automaticamente. Se ela não aparecer, reinicie o Codex.
-
-## Instalação manual para o usuário
-
-Use esta opção para disponibilizar a skill em todos os projetos da pessoa.
-
-### macOS e Linux
-
-1. Baixe ou copie a pasta `frontend-animations`.
-2. No terminal, crie a pasta pessoal de skills:
-
-   ```bash
-   mkdir -p "$HOME/.agents/skills"
-   ```
-
-3. Copie a skill para essa pasta:
-
-   ```bash
-   cp -R "/caminho/para/frontend-animations" "$HOME/.agents/skills/"
-   ```
-
-### Windows (PowerShell)
-
-1. Baixe ou copie a pasta `frontend-animations`.
-2. No PowerShell, execute:
-
-   ```powershell
-   New-Item -ItemType Directory -Force "$HOME\.agents\skills" | Out-Null
-   Copy-Item -Recurse -Force "C:\caminho\para\frontend-animations" "$HOME\.agents\skills\frontend-animations"
-   ```
-
-Ao final, o arquivo principal deve estar neste caminho:
-
-```text
-macOS/Linux: ~/.agents/skills/frontend-animations/SKILL.md
-Windows:     %USERPROFILE%\.agents\skills\frontend-animations\SKILL.md
-```
-
-## Instalação somente em um projeto
-
-Para compartilhar a skill com a equipe sem instalá-la globalmente, copie-a para `.agents/skills` na raiz do repositório:
-
-```text
-meu-projeto/
-├── .agents/
-│   └── skills/
-│       └── frontend-animations/
-│           └── SKILL.md
-└── ...
-```
-
-No macOS ou Linux, a partir da raiz do projeto:
+Para Codex, Cursor, GitHub Copilot e Gemini CLI, usar o diretório interoperável `.agents/skills`:
 
 ```bash
 mkdir -p .agents/skills
-cp -R "/caminho/para/frontend-animations" .agents/skills/
+cp -R "/caminho/para/frontend-animations" .agents/skills/frontend-animations
 ```
 
-Essa instalação fica disponível quando o Codex é iniciado nesse repositório ou em uma de suas subpastas.
+A estrutura deve ficar assim:
 
-## Como verificar a instalação
+```text
+projeto/
+└── .agents/
+    └── skills/
+        └── frontend-animations/
+            ├── SKILL.md
+            ├── references/
+            └── agents/
+```
 
-1. Reinicie o Codex caso ele já estivesse aberto durante a instalação.
-2. No Codex CLI ou na extensão para IDE, execute `/skills` ou digite `$` e procure por `frontend-animations`.
-3. Teste a invocação explícita dentro de um projeto frontend:
+Para disponibilizar a mesma cópia ao Claude Code sem duplicar os arquivos, criar um link simbólico:
 
-   ```text
-   $frontend-animations analise esta landing page e implemente as animações mais apropriadas
-   ```
+```bash
+mkdir -p .claude/skills
+ln -s ../../.agents/skills/frontend-animations .claude/skills/frontend-animations
+```
 
-O Codex também pode ativar a skill automaticamente quando o pedido envolver animações, transições, efeitos de scroll ou microinterações em páginas de marketing.
+Se links simbólicos não forem adequados ao ambiente, copiar a pasta para `.claude/skills/frontend-animations` e manter as duas cópias sincronizadas.
 
-## Solução de problemas
+## Instalação pessoal
 
-### A skill não aparece
+Para Codex, Cursor, GitHub Copilot e Gemini CLI:
 
-- Confirme que o arquivo se chama exatamente `SKILL.md`.
-- Confirme que não existe uma pasta duplicada, como `frontend-animations/frontend-animations/SKILL.md`.
-- Verifique se a instalação pessoal está em `$HOME/.agents/skills` ou se a instalação do projeto está em `.agents/skills`.
-- Reinicie o Codex depois de corrigir o caminho.
+```bash
+mkdir -p "$HOME/.agents/skills"
+cp -R "/caminho/para/frontend-animations" "$HOME/.agents/skills/frontend-animations"
+```
 
-### A skill aparece, mas não é ativada automaticamente
+Para Claude Code, apontar o diretório nativo para a mesma cópia:
 
-Use a invocação explícita com `$frontend-animations`. A ativação automática depende da correspondência entre o pedido e a descrição da skill.
+```bash
+mkdir -p "$HOME/.claude/skills"
+ln -s "$HOME/.agents/skills/frontend-animations" "$HOME/.claude/skills/frontend-animations"
+```
 
-### O Codex não consegue editar o projeto
+## Verificação
 
-Abra o Codex na pasta correta do projeto e confira as permissões concedidas ao ambiente. A skill orienta o trabalho, mas não amplia automaticamente as permissões de leitura, escrita ou execução.
+Reiniciar ou recarregar o catálogo de skills quando o agente não detectar mudanças automaticamente. Em seguida, testar com um pedido explícito:
 
-## Referência
+```text
+Use a skill frontend-animations para analisar esta landing page e implementar as animações mais apropriadas.
+```
 
-Consulte a [documentação oficial da OpenAI sobre criação e instalação de skills](https://learn.chatgpt.com/docs/build-skills).
+Formas de descoberta e invocação variam entre produtos:
+
+- Codex: executar `/skills` ou mencionar `$frontend-animations`.
+- Claude Code e Cursor: procurar `/frontend-animations` no menu de comandos.
+- GitHub Copilot: invocar `/frontend-animations` ou deixar o agente selecionar pela descrição.
+- Gemini CLI: executar `/skills list` e pedir explicitamente para usar `frontend-animations`.
+
+## Portabilidade da implementação
+
+A skill foi mantida portátil de propósito:
+
+- usa apenas `name` e `description` no frontmatter obrigatório;
+- referencia arquivos por caminhos relativos;
+- não exige MCP, navegador ou biblioteca de animação específicos;
+- descreve operações por capacidade, permitindo que cada agente use suas ferramentas equivalentes;
+- preserva fallbacks quando o agente não tem preview visual ou permissão para instalar dependências.
+
+## Documentação oficial
+
+- [Agent Skills specification](https://agentskills.io/specification)
+- [OpenAI — Build skills](https://learn.chatgpt.com/docs/build-skills)
+- [Claude Code — Skills](https://code.claude.com/docs/en/skills)
+- [Cursor — Agent Skills](https://cursor.com/docs/skills)
+- [GitHub Copilot — Adding agent skills](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills)
+- [Gemini CLI — Agent Skills](https://geminicli.com/docs/cli/skills/)
